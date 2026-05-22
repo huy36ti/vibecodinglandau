@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veloce 2D - Physics & Racing Game Engine</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cyberpunk">
+    <!-- MAIN MENU OVERLAY -->
+    <div id="main-menu-overlay" class="menu-overlay-wrapper">
+        <div class="menu-glow menu-glow-1"></div>
+        <div class="menu-glow menu-glow-2"></div>
+        <div class="menu-content glass">
+            <div class="menu-logo">
+                <i class="fa-solid fa-gauge-high menu-logo-icon"></i>
+                <h1>VELOCE <span class="accent-text">2D</span></h1>
+                <span class="sub-logo">PHYSICS & RACING GAME ENGINE</span>
+            </div>
+
+            <p class="menu-desc">Chào mừng bạn đến với thế giới mô phỏng vật lý xe đua 2D đỉnh cao. Hãy lựa chọn chế độ chơi để bắt đầu cuộc hành trình.</p>
+
+            <div class="mode-cards-container">
+                <!-- Card 1: Race Mode -->
+                <div class="mode-card glass-compact" id="menu-btn-race">
+                    <div class="mode-card-icon text-cyan">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                    </div>
+                    <h3>CHẾ ĐỘ ĐUA XE</h3>
+                    <span class="mode-card-subtitle">RACING WORLD</span>
+                    <p>Thử thách tốc độ với các tay đua AI thông minh, đua tính giờ (Time Trial) hoặc tự do thiết kế bản đồ trong thế giới Sandbox mở rộng.</p>
+                    <button class="menu-action-btn">VÀO ĐƯỜNG ĐUA</button>
+                </div>
+
+                <!-- Card 2: Taxi Mode -->
+                <div class="mode-card glass-compact" id="menu-btn-taxi">
+                    <div class="mode-card-icon text-yellow">
+                        <i class="fa-solid fa-taxi"></i>
+                    </div>
+                    <h3>TAXI ĐÓN KHÁCH</h3>
+                    <span class="mode-card-subtitle">CYBERPUNK TAXI</span>
+                    <p>Hóa thân thành tài xế taxi neon cổ điển. Tìm kiếm hành khách trên bản đồ, đón khách nhanh chóng và trả khách đúng giờ để nhận tiền cước.</p>
+                    <button class="menu-action-btn taxi-btn">BẮT ĐẦU DỊCH VỤ</button>
+                </div>
+
+                <!-- Card 3: Stealth Mode -->
+                <div class="mode-card glass-compact" id="menu-btn-stealth" style="border-color: rgba(239, 68, 68, 0.25);">
+                    <div class="mode-card-icon text-red" style="color: #ef4444; text-shadow: 0 0 10px rgba(239, 68, 68, 0.555);">
+                        <i class="fa-solid fa-crosshairs"></i>
+                    </div>
+                    <h3 style="color: #ef4444;">ĐỘT NHẬP TÒA NHÀ</h3>
+                    <span class="mode-card-subtitle">SILENT INFILTRATOR</span>
+                    <p>Hóa thân thành đặc vụ lén lút đột nhập tòa nhà CyberSec. Tránh ánh đèn quét của lính gác, hack terminal bảo mật, tiêu diệt địch bằng súng giảm thanh và trốn thoát an toàn.</p>
+                    <button class="menu-action-btn stealth-btn" style="background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.45); border: none;">BẮT ĐẦU CHIẾN DỊCH</button>
+                </div>
+            </div>
+
+            <div class="menu-footer">
+                <span>Veloce 2D Engine v2.0 Premium | Designed by Antigravity AI</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ambient Background Gradients -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header glass">
+            <div class="logo">
+                <i class="fa-solid fa-gauge-high logo-icon"></i>
+                <div class="logo-text">
+                    <h1>VELOCE <span class="accent-text">2D</span></h1>
+                    <span class="sub-logo">PHYSICS & RACING ENGINE</span>
+                </div>
+            </div>
+
+            <div class="game-modes">
+                <button id="mode-sandbox" class="mode-btn active" data-mode="sandbox">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Sandbox
+                </button>
+                <button id="mode-timetrial" class="mode-btn" data-mode="timetrial">
+                    <i class="fa-solid fa-stopwatch"></i> Time Trial
+                </button>
+                <button id="mode-race" class="mode-btn" data-mode="race">
+                    <i class="fa-solid fa-flag-checkered"></i> AI Race
+                </button>
+            </div>
+
+            <div class="header-controls">
+                <div class="preset-selector">
+                    <label for="track-presets"><i class="fa-solid fa-map"></i> Bản đồ:</label>
+                    <select id="track-presets" class="glass-input">
+                        <option value="oval">Vòng Oval Cổ Điển</option>
+                        <option value="hairpin">Khúc Cua Tử Thần</option>
+                        <option value="complex">Đường Đua Grand Prix</option>
+                        <option value="figure8">Đường Đua Số 8 Băng Giá</option>
+                        <option value="snake">Khúc Cua Sa Mạc Tử Thần</option>
+                        <option value="city">Bản đồ Thành phố (Taxi & Biển báo)</option>
+                        <option value="cybersec_hq">Nhiệm vụ: Đột Nhập CyberSec HQ</option>
+                        <option value="empty">Bản đồ trống</option>
+                    </select>
+                </div>
+
+                <div class="theme-selector">
+                    <button class="theme-btn active" data-theme="cyberpunk" title="Cyberpunk Neon">
+                        <span class="theme-dot cyberpunk-dot"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="asphalt" title="Classic Asphalt">
+                        <span class="theme-dot asphalt-dot"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="desert" title="Desert Dust">
+                        <span class="theme-dot desert-dot"></span>
+                    </button>
+                    <button class="theme-btn" data-theme="tundra" title="Frozen Tundra">
+                        <span class="theme-dot tundra-dot"></span>
+                    </button>
+                </div>
+
+                <div class="weather-selector">
+                    <button id="btn-weather-rain" class="weather-btn" title="Bật/Tắt thời tiết mưa Cyberpunk">
+                        <i class="fa-solid fa-cloud-showers-heavy text-cyan"></i> Mưa rơi
+                    </button>
+                </div>
+
+                <button id="btn-back-to-menu" class="control-btn menu-btn" title="Quay về Menu chính">
+                    <i class="fa-solid fa-house"></i> Menu
+                </button>
+
+                <button id="btn-play-pause" class="control-btn play-btn" title="Chạy/Tạm dừng vật lý">
+                    <i class="fa-solid fa-pause"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- LEFT PANEL: TRACK EDITOR -->
+            <aside class="panel left-panel glass">
+                <div class="panel-section">
+                    <h2><i class="fa-solid fa-pen-ruler"></i> TRACK EDITOR</h2>
+                    <p class="section-desc">Vẽ và thiết kế đường đua của riêng bạn.</p>
+                    
+                    <div class="tool-group">
+                        <h3>Dụng Cụ Vẽ Bề Mặt</h3>
+                        <div class="grid-buttons">
+                            <button class="tool-btn active" data-tool="road" title="Vẽ mặt đường nhựa chất lượng cao">
+                                <i class="fa-solid fa-road"></i> Đường Nhựa
+                            </button>
+                            <button class="tool-btn" data-tool="grass" title="Cỏ ẩm ướt - lực ma sát cao, làm chậm xe">
+                                <i class="fa-solid fa-seedling"></i> Bãi Cỏ
+                            </button>
+                            <button class="tool-btn" data-tool="sand" title="Cát sa mạc - xe lún sâu, trượt mạnh">
+                                <i class="fa-solid fa-hill-rockslide"></i> Vũng Cát
+                            </button>
+                            <button class="tool-btn" data-tool="ice" title="Mặt băng trơn trượt - hoàn toàn mất lái">
+                                <i class="fa-solid fa-snowflake"></i> Mặt Băng
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tool-group">
+                        <h3>Vật Thể Đường Đua</h3>
+                        <div class="grid-buttons">
+                            <button class="tool-btn" data-tool="barrier" title="Tường chắn cứng - va chạm đàn hồi">
+                                <i class="fa-solid fa-border-all"></i> Rào Chắn
+                            </button>
+                            <button class="tool-btn" data-tool="checkpoint" title="Điểm kiểm soát để theo dõi vòng đua và AI tìm đường">
+                                <i class="fa-solid fa-circle-dot"></i> Checkpoint
+                            </button>
+                            <button class="tool-btn" data-tool="start" title="Vạch xuất phát & Đích">
+                                <i class="fa-solid fa-grip-lines-vertical"></i> Vạch Xuất Phát
+                            </button>
+                            <button class="tool-btn" data-tool="eraser" title="Xóa các vật thể hoặc bề mặt">
+                                <i class="fa-solid fa-eraser"></i> Cọ Xóa
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="brush-settings">
+                        <div class="setting-row">
+                            <label>Kích thước cọ: <span id="val-brush-size">60</span>px</label>
+                            <input type="range" id="brush-size" min="20" max="150" value="60" class="neon-slider">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section bottom-actions">
+                    <button id="btn-clear-track" class="action-btn danger-btn">
+                        <i class="fa-solid fa-trash-can"></i> Xóa Toàn Bộ Bản Đồ
+                    </button>
+                    <div class="flex-row">
+                        <button id="btn-export-track" class="action-btn">
+                            <i class="fa-solid fa-file-export"></i> Xuất Bản Đồ
+                        </button>
+                        <button id="btn-import-track" class="action-btn">
+                            <i class="fa-solid fa-file-import"></i> Nhập Bản Đồ
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CENTER AREA: VIEWPORT & CAMERA -->
+            <main class="viewport-container glass">
+                <canvas id="game-canvas"></canvas>
+                
+                <!-- On-Screen Alerts (Lap complete, Crash, etc) -->
+                <div id="game-toast" class="toast-message">Vòng đua mới bắt đầu!</div>
+
+                <!-- Game Info Overlay -->
+                <div class="viewport-overlay top-left glass-compact">
+                    <div class="info-row">
+                        <span class="info-label">GAME MODE</span>
+                        <span id="overlay-mode" class="info-value accent-text">SANDBOX</span>
+                    </div>
+                    <div id="lap-tracker" class="info-row hidden">
+                        <span class="info-label">VÒNG ĐUA</span>
+                        <span id="overlay-laps" class="info-value">1 / 3</span>
+                    </div>
+                </div>
+
+                <!-- Live Leaderboard -->
+                <div id="leaderboard-box" class="viewport-overlay leaderboard-box glass-compact hidden">
+                    <div class="leaderboard-header text-cyan">
+                        <i class="fa-solid fa-list-ol"></i> BẢNG XẾP HẠNG
+                    </div>
+                    <div id="leaderboard-list" class="leaderboard-list">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Taxi HUD Overlay -->
+                <div id="taxi-hud" class="viewport-overlay leaderboard-box glass-compact hidden">
+                    <div class="leaderboard-header text-yellow" style="color: #ffb703;">
+                        <i class="fa-solid fa-taxi"></i> CYBERPUNK TAXI
+                    </div>
+                    <div class="telemetry-stats" style="gap: 8px; margin-top: 5px;">
+                        <div class="stat-item">
+                            <span>Khách hàng:</span>
+                            <span id="taxi-passenger-name" class="stat-value text-cyan">Đang tìm khách...</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Trạng thái:</span>
+                            <span id="taxi-status" class="stat-value text-yellow" style="color: #ffb703;">TRỐNG</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Khoảng cách:</span>
+                            <span id="taxi-distance" class="stat-value">-- m</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Tiền cước:</span>
+                            <span id="taxi-fare" class="stat-value text-green" style="color: #39ff14;">$0</span>
+                        </div>
+                    </div>
+                    <div class="nitro-bar-bg" style="height: 6px; margin-top: 6px; margin-bottom: 4px;">
+                        <div id="taxi-timer-fill" class="nitro-bar-fill" style="width: 100%; background: linear-gradient(90deg, #ff9900 0%, #ffb703 100%); box-shadow: 0 0 6px rgba(255, 183, 3, 0.45);"></div>
+                    </div>
+                    <div class="info-row" style="justify-content: space-between; font-size: 10px; margin-top: 2px;">
+                        <span class="info-label">THỜI GIAN:</span>
+                        <span id="taxi-time-text" class="timer-value" style="font-size: 13px; color: #ffb703; font-family: var(--font-mono);">--s</span>
+                    </div>
+                </div>
+
+                <!-- Nitro HUD Gauge -->
+                <div id="nitro-hud" class="viewport-overlay bottom-right glass-compact nitro-hud">
+                    <div class="nitro-label">
+                        <span><i class="fa-solid fa-bolt text-cyan"></i> SYSTEM NITRO</span>
+                        <span id="nitro-percentage">100%</span>
+                    </div>
+                    <div class="nitro-bar-bg">
+                        <div id="nitro-bar-fill" class="nitro-bar-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <div class="viewport-overlay top-right glass-compact">
+                    <div class="timer-row">
+                        <span class="info-label"><i class="fa-solid fa-clock"></i> THỜI GIAN:</span>
+                        <span id="lap-timer" class="timer-value">00:00.00</span>
+                    </div>
+                    <div id="best-lap-row" class="timer-row hidden">
+                        <span class="info-label"><i class="fa-solid fa-trophy"></i> TỐT NHẤT:</span>
+                        <span id="best-lap-timer" class="timer-value accent-text">--:--.--</span>
+                    </div>
+                </div>
+
+                <div class="viewport-overlay bottom-center glass-compact driving-help">
+                    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> : Lái xe | <kbd>Shift</kbd> : Nitro Boost | <kbd>Space</kbd> : Phanh tay (Drift) | <kbd>R</kbd> : Reset xe</span>
+                </div>
+            </main>
+
+            <!-- RIGHT PANEL: TELEMETRY & PHYSICS -->
+            <aside class="panel right-panel glass">
+                <!-- SECTION: REAL-TIME TELEMETRY -->
+                <div class="panel-section">
+                    <h2><i class="fa-solid fa-chart-line"></i> TELEMETRY DATA</h2>
+                    <p class="section-desc">Thông số vận hành thời gian thực của xe.</p>
+
+                    <div class="telemetry-grid">
+                        <div class="gauge-container">
+                            <canvas id="speedometer-canvas" width="120" height="120"></canvas>
+                            <div class="gauge-overlay">
+                                <span id="tel-speed" class="gauge-value">0</span>
+                                <span class="gauge-unit">km/h</span>
+                            </div>
+                        </div>
+
+                        <div class="gauge-container">
+                            <canvas id="rpm-canvas" width="120" height="120"></canvas>
+                            <div class="gauge-overlay">
+                                <span id="tel-rpm" class="gauge-value">800</span>
+                                <span class="gauge-unit">RPM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vector-visualizers">
+                        <div class="gforce-box glass-inset">
+                            <h4>LỰC G-FORCE</h4>
+                            <canvas id="gforce-canvas" width="90" height="90"></canvas>
+                            <div id="gforce-text" class="tel-compact-text">0.0 G</div>
+                        </div>
+
+                        <div class="slip-box glass-inset">
+                            <h4>GÓC DRIFT (SLIP)</h4>
+                            <div class="slip-bar-container">
+                                <div id="slip-bar" class="slip-bar"></div>
+                                <div class="slip-center-line"></div>
+                            </div>
+                            <div id="slip-text" class="tel-compact-text">0.0°</div>
+                        </div>
+                    </div>
+
+                    <div class="telemetry-stats">
+                        <div class="stat-item">
+                            <span>Hệ số ma sát bánh xe:</span>
+                            <span id="tel-grip" class="stat-value">1.0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Lực bám ngang (Lateral Force):</span>
+                            <span id="tel-lat-force" class="stat-value">0.0 N</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Vận tốc trượt (Slide Speed):</span>
+                            <span id="tel-slide-speed" class="stat-value">0.0 m/s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION: PHYSICS TUNING SANDBOX -->
+                <div class="panel-section physics-tuning">
+                    <h2><i class="fa-solid fa-sliders"></i> PHYSICS TUNING</h2>
+                    <p class="section-desc">Điều chỉnh trực tiếp đặc tính động lực học của xe.</p>
+
+                    <div class="scrollable-settings">
+                        <div class="setting-group-box">
+                            <h4>ĐỘNG CƠ & TRUYỀN ĐỘNG</h4>
+                            <div class="setting-row">
+                                <div class="label-info">
+                                    <label for="cfg-engine-power">Lực Động Cơ</label>
+                                    <span id="val-engine-power">0.18</span>
+                                </div>
+                                <input type="range" id="cfg-engine-power" min="0.05" max="0.5" step="0.01" value="0.18" class="neon-slider">
+                            </div>
+                            <div class="setting-row">
+                                <div class="label-info">
+                                    <label for="cfg-max-speed">Tốc Độ Tối Đa</label>
+                                    <span id="val-max-speed">8.0</span>
+                                </div>
+                                <input type="range" id="cfg-max-speed" min="4.0" max="15.0" step="0.5" value="8.0" class="neon-slider">
+                            </div>
+                            <div class="setting-row">
+                                <div class="label-info">
+                                    <label for="cfg-weight">Khối Lượng Xe (Quán tính)</label>
+                                    <span id="val-weight">1.0</span>
+                                </div>
+                                <input type="range" id="cfg-weight" min="0.5" max="2.5" step="0.1" value="1.0" class="neon-slider">
+                            </div>
+                        </div>
+
+                        <div class="setting-group-box">
+                            <h4>HỆ THỐNG LÁI & DRIFT</h4>
+                            <div class="setting-row">
+                                <div class="label-info">
+                                    <label for="cfg-steer-speed">Độ Nhạy Lái</label>
+                                    <span id="val-steer-speed">0.04</span>
+                                </div>
+                                <input type="range" id="cfg-steer-speed" min="0.02" max="0.08" step="0.005" value="0.04" class="neon-slider">
+                            </div>
+                            <div class="setting-row">
+                                <div class="label-info">
+                                    <label for="cfg-drift-factor">Hệ Số Trượt (Drift)</label>
+                                    <span id="val-drift-factor">0.96</span>
+                                </div>
+                                <input type="range" id="cfg-drift-factor" min="0.80" max="0.99" step="0.01" value="0.96" class="neon-slider">
+                            </div>
+                            <div class="setting-row">
+                                <div class="label-info">
+                                    <label for="cfg-brake-force">Lực Phanh Tay</label>
+                                    <span id="val-brake-force">0.95</span>
+                                </div>
+                                <input type="range" id="cfg-brake-force" min="0.85" max="0.98" step="0.01" value="0.95" class="neon-slider">
+                            </div>
+                        </div>
+
+                        <div class="setting-group-box">
+                            <h4>CẤU HÌNH ĐỐI THỦ AI</h4>
+                            <div class="setting-row">
+                                <div class="label-info">
+                                    <label for="cfg-ai-count">Số lượng xe AI</label>
+                                    <span id="val-ai-count">2</span>
+                                </div>
+                                <input type="range" id="cfg-ai-count" min="0" max="5" step="1" value="2" class="neon-slider">
+                            </div>
+                            <div class="setting-row">
+                                <div class="label-info">
+                                    <label for="cfg-ai-speed">Tốc độ AI</label>
+                                    <span id="val-ai-speed">1.0</span>
+                                </div>
+                                <input type="range" id="cfg-ai-speed" min="0.6" max="1.5" step="0.1" value="0.9" class="neon-slider">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Export/Import Modal -->
+    <div id="modal-container" class="modal-wrapper hidden">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h3 id="modal-title">Xuất Dữ Liệu Bản Đồ</h3>
+                <button id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-content">
+                <p id="modal-desc">Sao chép mã JSON dưới đây để lưu bản đồ của bạn, hoặc dán mã vào để nhập bản đồ.</p>
+                <textarea id="modal-textarea" class="glass-input" rows="10" placeholder="Dán mã bản đồ JSON tại đây..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-action-btn" class="action-btn">Sao chép vào Clipboard</button>
+                <button id="modal-cancel-btn" class="action-btn danger-btn">Hủy bỏ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts Loading -->
+    <script src="physics.js"></script>
+    <script src="editor.js"></script>
+    <script src="ai.js"></script>
+    <script src="ui.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
